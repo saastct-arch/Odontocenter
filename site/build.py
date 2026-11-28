@@ -49,11 +49,13 @@ def form(service=None):
     return f'''<form class="card rv" style="--d:.12s" id="form-agenda" novalidate>
     <fieldset id="f-unit"><legend>1. Qual unidade?</legend><div class="choices units">{units}</div><p class="err">Escolha uma unidade.</p></fieldset>
     {serv}
-    <fieldset id="f-tipo"><legend>3. Como será o atendimento?</legend>
+    <fieldset id="f-hor"><legend>3. Preferência de horário</legend>
+      <div class="choices"><label><input type="radio" name="horario" value="Manhã"><span class="c">Manhã</span></label><label><input type="radio" name="horario" value="Tarde"><span class="c">Tarde</span></label><label><input type="radio" name="horario" value="Sem preferência"><span class="c">Sem preferência</span></label></div><p class="err">Escolha uma preferência de horário.</p></fieldset>
+    <fieldset id="f-tipo"><legend>4. Como será o atendimento?</legend>
       <div class="choices"><label><input type="radio" name="tipo" value="Convênio"><span class="c">Convênio</span></label><label><input type="radio" name="tipo" value="Particular"><span class="c">Particular</span></label></div><p class="err">Informe se é convênio ou particular.</p>
       <div class="conv" id="conv-box" hidden style="margin-top:14px"><label class="lb" for="convenio">Qual convênio?</label><select id="convenio" name="convenio"><option value="">Selecione</option>{P["conv_opts"]}</select><p class="err">Escolha o convênio.</p></div></fieldset>
-    <div id="f-nome"><label class="lb" for="nome">4. Nome do paciente</label><input type="text" id="nome" name="nome" autocomplete="name" required placeholder="Nome completo"><p class="err">Informe o nome do paciente.</p></div>
-    <div><label class="lb" for="desc">5. Conte o que você precisa <span class="opt">(opcional)</span></label><textarea id="desc" name="desc" placeholder="Ex.: dor no dente, orçamento, consulta para meu filho de 8 anos"></textarea></div>
+    <div id="f-nome"><label class="lb" for="nome">5. Nome do paciente</label><input type="text" id="nome" name="nome" autocomplete="name" required placeholder="Nome completo"><p class="err">Informe o nome do paciente.</p></div>
+    <div><label class="lb" for="desc">6. Conte o que você precisa <span class="opt">(opcional)</span></label><textarea id="desc" name="desc" placeholder="Ex.: dor no dente, orçamento, consulta para meu filho de 8 anos"></textarea></div>
     <div class="submit"><a class="btn btn-wa" id="send" href="#agendar" target="_blank" rel="noopener" role="button">{WA} Enviar para o WhatsApp</a><p>Abre a conversa com a unidade escolhida, com a mensagem pronta. Atendimento {HOURS.lower()}.</p></div>
   </form>'''
 
@@ -64,7 +66,7 @@ def cta(service=None):
     <span class="eyebrow rv">Agendamento</span>
     <h2 class="rv" id="h-ag" style="--d:.08s">{t}</h2>
     <p class="intro rv" style="--d:.16s">Preencha em menos de um minuto. Ao enviar, abrimos o WhatsApp da unidade com a mensagem pronta.</p>
-    <ol class="steps rv" style="--d:.22s"><li><span>01</span>Escolha a unidade mais perto de você.</li><li><span>02</span>Informe se o atendimento é por convênio ou particular.</li><li><span>03</span>Envie pelo WhatsApp e a recepção confirma o seu horário.</li></ol>
+    <ol class="steps rv" style="--d:.22s"><li><span>01</span>Escolha a unidade e a preferência de horário.</li><li><span>02</span>Informe se o atendimento é por convênio ou particular.</li><li><span>03</span>Envie pelo WhatsApp e a recepção confirma o seu horário.</li></ol>
     <p class="hours rv" style="--d:.28s;margin-top:22px">{HOURS}, nas duas unidades</p>
   </div>
   {form(service)}
@@ -134,7 +136,7 @@ def shell(pre, home, main):
 
 # ------------------------------------------------------------ página inicial
 HOME_FAQ = [
- ('Como agendo uma consulta?', 'Preencha o formulário desta página: escolha a unidade, o serviço e se o atendimento será por convênio ou particular. Ao enviar, abrimos o WhatsApp da unidade com a mensagem pronta, e a recepção confirma o horário com você.'),
+ ('Como agendo uma consulta?', 'Preencha o formulário desta página: escolha a unidade, o serviço, a preferência de horário e se o atendimento será por convênio ou particular. Ao enviar, abrimos o WhatsApp da unidade com a mensagem pronta, e a recepção confirma o horário com você.'),
  ('Qual é o horário de atendimento?', 'As duas unidades atendem de segunda a sexta, das 8h às 18h.'),
  ('Qual unidade fica mais perto de mim?', f'A unidade Canaã fica na {U["canaa"]["rua"]}, bairro Canaã. A unidade Centro fica na {U["centro"]["rua"]}, Edifício Sandra Andrade, no Centro de Ipatinga.'),
  ('A clínica atende crianças?', 'Sim, a OdontoCenter tem atendimento pensado para crianças. Ao agendar, informe a idade da criança no campo de descrição.'),
